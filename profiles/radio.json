@@ -376,6 +376,282 @@
       "active": false,
       "weight": "Média",
       "priority": "Média"
+    },
+    {
+      "id": "rn-source-g1-rn",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-thaisa-galv-o",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-do-robson-pires",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-do-barreto",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-o-potiguar",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-mossor-hoje",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-de-fato-rn",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-carlos-santos",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-96-fm-natal",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-98-fm-natal",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-grande-ponto",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-portal-no-ar",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-nominuto",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-fim-da-linha",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-marcos-dantas",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-di-rio-do-rn",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-ponta-negra-news",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-do-dina",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-gustavo-negreiros",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-bruno-ara-jo",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-territ-rio-livre",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-na-boca-da-noite",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-costa-branca-news",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-do-vt",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-senadinho-maca-ba",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-focoelho",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-cardoso-silva",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-inter-tv-cabugi",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-tv-ponta-negra",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-tv-tropical",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-tv-assembleia-rn",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-folhapress",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-estado-broadcast",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-o-globo",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-infra",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-safras",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-anba",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-gazeta-press",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-p-blica",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-reuters",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-agence-france-presse-afp",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-associated-press-ap",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-efe",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-bloomberg",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ansa",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-deutsche-presse-agentur-dpa",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
     }
   ],
   "sources": [
@@ -639,6 +915,282 @@
     },
     {
       "id": "native-source-44",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-g1-rn",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-thaisa-galv-o",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-do-robson-pires",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-do-barreto",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-o-potiguar",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-mossor-hoje",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-de-fato-rn",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-carlos-santos",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-96-fm-natal",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-98-fm-natal",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-grande-ponto",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-portal-no-ar",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-nominuto",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-fim-da-linha",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-marcos-dantas",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-di-rio-do-rn",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-ponta-negra-news",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-do-dina",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-gustavo-negreiros",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-bruno-ara-jo",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-territ-rio-livre",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-na-boca-da-noite",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-costa-branca-news",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-blog-do-vt",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-senadinho-maca-ba",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-focoelho",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-cardoso-silva",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-inter-tv-cabugi",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-tv-ponta-negra",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-tv-tropical",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "rn-source-tv-assembleia-rn",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-folhapress",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-estado-broadcast",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-o-globo",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-infra",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-safras",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-anba",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-gazeta-press",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ag-ncia-p-blica",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-reuters",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-agence-france-presse-afp",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-associated-press-ap",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-efe",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-bloomberg",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-ansa",
+      "active": false,
+      "weight": "Média",
+      "priority": "Média"
+    },
+    {
+      "id": "catalog-agency-deutsche-presse-agentur-dpa",
       "active": false,
       "weight": "Média",
       "priority": "Média"
