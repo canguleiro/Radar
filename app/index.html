@@ -3,6 +3,14 @@
 <!-- Radar Interface 2026 V1.28: catálogo GitHub aceita perfis JSON publicados com sufixo .example.json. -->
 <html lang="pt-BR">
 <head>
+<script id="radar-layout-first-paint-guard">document.documentElement.classList.add('radar-layout-pending');</script>
+<style id="radar-layout-first-paint-guard-css">
+html.radar-layout-pending .layout > main.main,
+html.radar-layout-pending .context-rail,
+html.radar-layout-pending #globalNewsControls {
+  visibility:hidden!important;
+}
+</style>
 <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -7226,8 +7234,10 @@ document.addEventListener('click',function(event){
     if(rails.left)ro.observe(rails.left);
     if(rails.right)ro.observe(rails.right);
   }
-  // Aplica no carregamento e reaplica quando os painéis laterais forem montados ou redimensionados.
-  scheduleFit();
+  // Calcula o layout antes de liberar a primeira exibição da interface.
+  // Os observadores permanecem ativos para mudanças posteriores de tamanho/DOM.
+  window.setViewZoom(localStorage.getItem('radar_view_zoom')||100);
+  root.classList.remove('radar-layout-pending');
 })();
 </script>
 
