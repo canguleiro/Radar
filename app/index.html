@@ -7007,11 +7007,11 @@ document.addEventListener('click',function(event){
 });
 </script>
 <script id="radar-v157-zoom-adaptive-layout">
-/* V1.57 — zoom limitado pela largura real entre as colunas laterais.
-   O conteúdo central é recentralizado no espaço livre entre coleta e painel contextual. */
+/* V1.58 — dimensionamento central com cálculo único e fallback seguro. */
 (function(){
   const MIN_ZOOM=50, STEP=5, MAX_ZOOM=150, MIN_CENTER_WIDTH=780, MAX_CENTER_WIDTH=1056, SIDE_GAP=8;
   const root=document.documentElement;
+  let resizeFrame=0;
   function getMain(){return document.querySelector('.layout > main.main');}
   function getRails(){
     return {
@@ -7022,7 +7022,18 @@ document.addEventListener('click',function(event){
   function clearAdaptiveLayout(){
     const main=getMain();
     if(!main)return;
-    ['width','max-width','margin-left','margin-right','box-sizing'].forEach(k=>main.style.removeProperty(k));
+    ['width','max-width','min-width','margin-left','margin-right','box-sizing'].forEach(k=>main.style.removeProperty(k));
+  }
+  function applyFallbackLayout(main,zoom){
+    const scale=zoom/100;
+    main.style.setProperty('box-sizing','border-box','important');
+    main.style.setProperty('width',Math.min(1056,Math.max(0,window.innerWidth/scale-306))+'px','important');
+    main.style.setProperty('max-width','1056px','important');
+    main.style.setProperty('min-width','0','important');
+    main.style.setProperty('margin-left','270px','important');
+    main.style.setProperty('margin-right','18px','important');
+    const rect=main.getBoundingClientRect();
+    return {fit:true,width:rect.width/scale};
   }
   function fitCenterColumn(zoom){
     const main=getMain();
@@ -7032,10 +7043,12 @@ document.addEventListener('click',function(event){
       return {fit:true,width:Infinity};
     }
     const rails=getRails();
-    if(!rails.left||!rails.right)return {fit:true,width:Infinity};
+    if(!rails.left||!rails.right)return applyFallbackLayout(main,zoom);
     const scale=zoom/100;
     const leftRect=rails.left.getBoundingClientRect();
     const rightRect=rails.right.getBoundingClientRect();
+    if(leftRect.width<=0||rightRect.width<=0||rightRect.left<=leftRect.right)
+      return applyFallbackLayout(main,zoom);
     const gap=SIDE_GAP*scale;
     const start=leftRect.right+gap;
     const end=rightRect.left-gap;
@@ -7091,16 +7104,27 @@ document.addEventListener('click',function(event){
   window.initViewControls=function(){
     window.setViewZoom(localStorage.getItem('radar_view_zoom')||'100');
   };
-  let resizeFrame=0;
-  window.addEventListener('resize',function(){
+  function scheduleFit(){
     if(resizeFrame)cancelAnimationFrame(resizeFrame);
     resizeFrame=requestAnimationFrame(function(){
       resizeFrame=0;
       window.setViewZoom(localStorage.getItem('radar_view_zoom')||100);
     });
-  },{passive:true});
-  // Reaplica após a inicialização original e depois que os painéis estiverem no DOM.
-  window.setViewZoom(localStorage.getItem('radar_view_zoom')||100);
+  }
+  window.addEventListener('resize',scheduleFit,{passive:true});
+  const layout=document.querySelector('.layout');
+  if(layout&&'MutationObserver' in window){
+    const observer=new MutationObserver(scheduleFit);
+    observer.observe(layout,{childList:true,subtree:true});
+  }
+  if('ResizeObserver' in window){
+    const ro=new ResizeObserver(scheduleFit);
+    const rails=getRails();
+    if(rails.left)ro.observe(rails.left);
+    if(rails.right)ro.observe(rails.right);
+  }
+  // Aplica no carregamento e reaplica quando os painéis laterais forem montados ou redimensionados.
+  scheduleFit();
 })();
 </script>
 
