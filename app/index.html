@@ -3230,6 +3230,43 @@ body .global-news-controls .editorial-pills-standalone .editorial-pills .filter-
 }
 </style>
 
+
+<style id="v1-61-search-space-priority">
+/* V1.61: reduz o seletor central para priorizar o campo de busca. */
+@media (min-width: 901px) {
+  #globalNewsControls > .card.news-filter-card > .news-filter-layout.radar-toolbar-layout {
+    grid-template-columns:minmax(0,1fr) clamp(150px,18vw,205px) minmax(220px,1fr)!important;
+    column-gap:clamp(7px,.8vw,12px)!important;
+  }
+  #globalNewsControls > .card.news-filter-card > .news-filter-layout.radar-toolbar-layout > .news-radar-segmented {
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    justify-self:stretch!important;
+    padding:2px!important;
+    gap:2px!important;
+  }
+  #globalNewsControls > .card.news-filter-card > .news-filter-layout.radar-toolbar-layout > #filterBottomGrid {
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    justify-self:stretch!important;
+  }
+  #globalNewsControls #filterBottomGrid .search-add-row {
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    gap:5px!important;
+  }
+  #globalNewsControls #filterBottomGrid #searchNews {
+    flex:1 1 0!important;
+    width:1px!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+}
+</style>
+
 </head>
 <body class="news-radar-workspace-active">
 <header class="topbar">
