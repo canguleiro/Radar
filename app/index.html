@@ -3176,6 +3176,60 @@ body .global-news-controls .editorial-pills-standalone .editorial-pills .filter-
   }
 }
 </style>
+
+<style id="v1-60-adaptive-news-toolbar">
+/* V1.60: editorias, alternância Notícias/Comentários e busca adaptáveis à largura real. */
+@media (min-width: 901px) {
+  #globalNewsControls > .card.news-filter-card > .editorial-pills-standalone {
+    width:100%!important; min-width:0!important;
+  }
+  #globalNewsControls .editorial-pills-standalone .editorial-pills {
+    display:flex!important; width:100%!important; min-width:0!important;
+    gap:clamp(5px, .7vw, 10px)!important;
+  }
+  #globalNewsControls .editorial-pills-standalone .editorial-pills > .filter-pill {
+    flex:1 1 0!important; min-width:0!important; max-width:none!important;
+    padding:clamp(6px, .65vw, 10px) clamp(4px, .65vw, 9px)!important;
+    gap:clamp(3px, .35vw, 6px)!important;
+    font-size:clamp(9px, .78vw, 12px)!important;
+    white-space:nowrap!important; overflow:hidden!important;
+  }
+  #globalNewsControls .editorial-pills-standalone .editorial-pills .editorial-pill-label,
+  #globalNewsControls .editorial-pills-standalone .editorial-pills .editorial-pill-count {
+    min-width:0!important; font-size:inherit!important;
+  }
+  #globalNewsControls > .card.news-filter-card > .news-filter-layout.radar-toolbar-layout {
+    grid-template-columns:minmax(104px,.8fr) minmax(176px,.78fr) minmax(190px,1.15fr)!important;
+    column-gap:clamp(7px, .8vw, 12px)!important;
+  }
+  #globalNewsControls .news-radar-segmented {
+    width:100%!important; min-width:0!important; max-width:none!important;
+    padding:2px!important; gap:2px!important;
+  }
+  #globalNewsControls .news-radar-tab {
+    flex:1 1 0!important; min-width:0!important;
+    padding:4px clamp(3px,.45vw,7px)!important;
+    gap:clamp(3px,.35vw,5px)!important;
+    font-size:clamp(9px,.75vw,11px)!important;
+    white-space:nowrap!important;
+  }
+  #globalNewsControls .radar-search-grid {
+    width:100%!important; min-width:0!important; max-width:none!important;
+    justify-self:stretch!important; margin:0!important;
+  }
+  #globalNewsControls .radar-search-grid > .search-filter {
+    width:100%!important; min-width:0!important; gap:5px!important;
+  }
+  #globalNewsControls .radar-search-grid #searchNews {
+    flex:1 1 0!important; width:1px!important; min-width:0!important;
+    max-width:none!important; font-size:clamp(10px,.78vw,12px)!important;
+  }
+  #globalNewsControls .radar-search-grid .add-news-link-btn {
+    flex:0 0 34px!important; width:34px!important; min-width:34px!important;
+  }
+}
+</style>
+
 </head>
 <body class="news-radar-workspace-active">
 <header class="topbar">
