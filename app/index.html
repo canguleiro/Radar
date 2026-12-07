@@ -503,6 +503,7 @@ body body .global-news-controls .editorial-pills-standalone{position:sticky;top:
 
 
 /* V59: painel contextual à direita — relógio, previsão e marés */
+.context-rail.radar-auto-hidden{display:none!important}
 .context-rail{position:fixed;right:14px;top:84px;width:226px;display:flex;flex-direction:column;gap:10px;z-index:12;max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:thin;padding-bottom:8px}
 .context-card{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;box-shadow:var(--shadow);min-width:0}
 .context-card-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin:0 0 6px;color:var(--text)}
@@ -562,7 +563,7 @@ body body .global-news-controls .editorial-pills-standalone{position:sticky;top:
 .football-section-title{font-size:10px;font-weight:800;letter-spacing:.035em;color:var(--text);padding:0 0 5px;border-bottom:1px solid var(--line);margin:0 0 6px}
 .football-section+.football-section{padding-top:9px;border-top:1px solid var(--line)}
 @media(min-width:1400px){.main{margin-left:270px;margin-right:250px;max-width:none;width:auto}}
-@media(max-width:1399px){.context-rail{display:none}}
+/* A visibilidade do painel direito é controlada pelo dimensionamento adaptativo V1.59. */
 @media(max-width:850px){.main{margin:0 auto;width:100%;max-width:1056px;padding:14px 12px 80px}.topbar{padding-left:14px;padding-right:14px}.brand{left:0}}
 :root[data-theme="dark"] .context-card{background:var(--card);border-color:var(--line);color:var(--text)}
 
@@ -7007,7 +7008,7 @@ document.addEventListener('click',function(event){
 });
 </script>
 <script id="radar-v157-zoom-adaptive-layout">
-/* V1.58 — dimensionamento central com cálculo único e fallback seguro. */
+/* V1.59 — dimensionamento adaptativo das três áreas, com fallback seguro. */
 (function(){
   const MIN_ZOOM=50, STEP=5, MAX_ZOOM=150, MIN_CENTER_WIDTH=780, MAX_CENTER_WIDTH=1056, SIDE_GAP=8;
   const root=document.documentElement;
@@ -7038,18 +7039,29 @@ document.addEventListener('click',function(event){
   function fitCenterColumn(zoom){
     const main=getMain();
     const page=document.getElementById('page-noticias');
+    const rails=getRails();
     if(!main||!page||!page.classList.contains('active')||window.innerWidth<901){
+      if(rails.right)rails.right.classList.add('radar-auto-hidden');
       clearAdaptiveLayout();
       return {fit:true,width:Infinity};
     }
-    const rails=getRails();
     if(!rails.left||!rails.right)return applyFallbackLayout(main,zoom);
     const scale=zoom/100;
     const leftRect=rails.left.getBoundingClientRect();
+    const rightStyle=getComputedStyle(rails.right);
+    const rightWidth=(parseFloat(rightStyle.width)||226)*scale;
+    const rightInset=14*scale;
+    const gap=SIDE_GAP*scale;
+    // Mantém o painel direito visível somente quando as três áreas cabem
+    // sem reduzir a coluna central abaixo da largura mínima de leitura.
+    const viewportPx=window.innerWidth*scale;
+    const requiredPx=leftRect.right+gap+MIN_CENTER_WIDTH*scale+gap+rightWidth+rightInset;
+    const showRight=leftRect.width>0 && viewportPx>=requiredPx;
+    rails.right.classList.toggle('radar-auto-hidden',!showRight);
+    if(!showRight)return applyFallbackLayout(main,zoom);
     const rightRect=rails.right.getBoundingClientRect();
     if(leftRect.width<=0||rightRect.width<=0||rightRect.left<=leftRect.right)
       return applyFallbackLayout(main,zoom);
-    const gap=SIDE_GAP*scale;
     const start=leftRect.right+gap;
     const end=rightRect.left-gap;
     const availablePx=Math.max(0,end-start);
