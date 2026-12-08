@@ -6685,8 +6685,20 @@ function renderFootballFixtures(data){
   }
   el.innerHTML=output;
   const hasData=todayFixtures.length>0||fixtures.length>0;
-  card.classList.toggle('football-no-data',!hasData);
-  status.textContent=hasData?'Resultados de futebol atualizados.':'Nenhum jogo disponível para exibição.';
+  card.classList.remove('football-no-data');
+  const windowLabel=data.window?.from&&data.window?.to
+    ? `Período consultado: ${footballDateLabel(data.window.from+'T12:00:00')||data.window.from} a ${footballDateLabel(data.window.to+'T12:00:00')||data.window.to}`
+    : 'Período consultado conforme calendário local';
+  const updatedLabel=data.updatedAt
+    ? `Última consulta: ${new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'}).format(new Date(data.updatedAt))}`
+    : '';
+  if(!hasData){
+    const reason=data.note||data.todayNote||'A consulta foi concluída, mas não retornou partidas para os critérios atuais.';
+    el.innerHTML=`<div class="football-empty">${esc(reason)}</div><div class="football-kickoff">${esc(windowLabel)}${updatedLabel?' · '+esc(updatedLabel):''}</div>`;
+  }
+  status.textContent=hasData
+    ? `Resultados atualizados · ${updatedLabel||'consulta concluída'}`
+    : `Nenhum resultado encontrado · ${windowLabel}`;
 }
 function footballTodayCacheKey(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=t=>parts.find(p=>p.type===t)?.value||'00';return `${get('year')}-${get('month')}-${get('day')}`;}
 async function loadFootballMatches(force=false){
@@ -6699,9 +6711,11 @@ async function loadFootballMatches(force=false){
   status.textContent='Consultando os resultados recentes e os Jogos do Dia…';
   if(!content.innerHTML)content.innerHTML='<div class="football-empty">Buscando os últimos placares…</div>';
   try{
-    const cacheKey=`radar_football_cache_v161_recent_${footballTodayCacheKey()}`;let cached=null;
+    const cacheKey=`radar_football_cache_v162_recent_${footballTodayCacheKey()}`;let cached=null;
     try{cached=JSON.parse(localStorage.getItem(cacheKey)||'null')}catch(_){}
-    if(!force&&cached&&cached.savedAt&&now-cached.savedAt<6*60*60*1000){renderFootballFixtures(cached.data);footballLastLoad=now;status.textContent+=' · cache local';return;}
+    const cachedHasMatches=!!(cached?.data?.fixtures?.length||cached?.data?.todayFixtures?.length);
+    const localCacheTtl=cachedHasMatches?6*60*60*1000:10*60*1000;
+    if(!force&&cached&&cached.savedAt&&now-cached.savedAt<localCacheTtl){renderFootballFixtures(cached.data);footballLastLoad=now;status.textContent+=' · cache local';return;}
     const u=FOOTBALL_API_BASE+'/api/football?competition=recent&rules=154'+(force?'&refresh=1':'');
     const res=await fetch(u,{headers:{Accept:'application/json'}});let data={};try{data=await res.json()}catch(_){}
     if(!res.ok||!data.ok){
@@ -6932,7 +6946,7 @@ async function generateFootballRoundCard(button){
   const processingInstructions=getProcessingInstructions();
   if(!pautaLines.length){toast('Cadastre primeiro as pautas de interesse da editoria Esportes.');return;}
 
-  const cacheKey=`radar_football_cache_v161_recent_${footballTodayCacheKey()}`;
+  const cacheKey=`radar_football_cache_v162_recent_${footballTodayCacheKey()}`;
   let cache=null;
   try{cache=JSON.parse(localStorage.getItem(cacheKey)||'null')}catch(_){}
   const footballData=cache?.data;
